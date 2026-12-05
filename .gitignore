@@ -1,0 +1,8 @@
+# Debug keyframe stills (final MP4 is tracked)
+renders/stills/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

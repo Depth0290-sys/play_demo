@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Gemini 4 Neon · 立体书宣传短片 (1080×1080)</title>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/three.module.js" } }
+    </script>
+    <style>
+      @font-face {
+        font-family: "Special Elite";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("assets/fonts/SpecialElite-400.woff2") format("woff2");
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0f0b09;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0f0b09;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1080px;
+        display: block;
+      }
+      /* Burned-in torn paper-strip captions — big, bold & crystal clear on 1080x1080 */
+      .cap-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 24px;
+        height: 98px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .cap-paper {
+        position: absolute;
+        display: inline-block;
+        opacity: 0;
+        font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+        font-weight: 900;
+        font-size: 46px;
+        line-height: 60px;
+        letter-spacing: 0.03em;
+        color: #1c1917;
+        background: #f5eee1;
+        padding: 13px 38px 15px;
+        white-space: nowrap;
+        box-shadow: 0 12px 28px rgba(8, 5, 3, 0.56);
+        clip-path: polygon(
+          0.6% 6%, 12% 0%, 31% 4%, 52% 1%, 73% 5%, 91% 0%, 99.4% 7%,
+          100% 52%, 98.8% 94%, 82% 100%, 61% 96%, 40% 100%, 18% 95%, 1.4% 100%, 0% 48%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <canvas id="stage" width="1080" height="1080"></canvas>
+
+      <div class="cap-layer">
+        <span id="cap-1" class="cap-paper" data-rot="-0.60">Gemini 4 Neon · 轻快又有深度</span>
+        <span id="cap-2" class="cap-paper" data-rot="0.45">3× 极速响应 · 成本直降 40%</span>
+        <span id="cap-3" class="cap-paper" data-rot="-0.38">1M 上下文 · 四大场景一页装下</span>
+        <span id="cap-4" class="cap-paper" data-rot="0.50">纸艺点亮霓虹 · 复杂任务秒解</span>
+        <span id="cap-5" class="cap-paper" data-rot="-0.20">Gemini 4 Neon · 速度与深度平衡</span>
+      </div>
+    </div>
+    <script type="module" src="src/scene.js"></script>
+  </body>
+</html>
