@@ -3,15 +3,6 @@
 
 export const DURATION = 16.0;
 
-// Burned-in torn paper-strip captions (larger, punchier copy across 5 beats)
-export const CUES = [
-  { n: 1, start: 0.20, end: 2.15, text: "Gemini 4 Neon · 轻快又有深度" },
-  { n: 2, start: 2.35, end: 4.65, text: "3× 极速响应 · 成本直降 40%" },
-  { n: 3, start: 4.90, end: 9.05, text: "1M 上下文 · 四大场景一页装下" },
-  { n: 4, start: 9.30, end: 12.45, text: "纸艺点亮霓虹 · 复杂任务秒解" },
-  { n: 5, start: 12.70, end: 15.85, text: "Gemini 4 Neon · 速度与深度平衡" },
-];
-
 // Picture & sound events (seconds)
 export const T = {
   // Beat 1 · Closed cloth hardcover → pull-tabs emerge → book opens & tags pop up

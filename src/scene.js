@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { makeClock, createPost, srnd } from "./handmade.js";
 import { toTexture, FONT, setMaxAniso } from "./paper.js";
 import * as A from "./art.js";
-import { T, SHOTS, CUES } from "./timeline.js";
+import { T, SHOTS } from "./timeline.js";
 
 const W = 1080, H = 1080, HP = Math.PI / 2, DEG = Math.PI / 180;
 
@@ -470,33 +470,6 @@ function rise(pivot, v) {
   pivot.visible = v > 0.004;
 }
 
-// ================================================================= pose captions (torn paper-strip style!)
-const capEls = CUES.map((c) => ({ cue: c, el: document.getElementById(`cap-${c.n}`) }));
-function updateCaptions(t) {
-  let state = "";
-  for (const { cue, el } of capEls) {
-    if (!el) continue;
-    const inDur = 0.22, outDur = 0.14;
-    if (t < cue.start || t > cue.end) {
-      el.style.opacity = "0";
-      continue;
-    }
-    let op = 1, dy = 0, sc = 1;
-    if (t < cue.start + inDur) {
-      const u = E.out(clamp((t - cue.start) / inDur, 0, 1));
-      op = u;
-      dy = (1 - u) * 16;
-      sc = 0.95 + 0.05 * u;
-    } else if (t > cue.end - outDur) {
-      op = E.in(clamp((cue.end - t) / outDur, 0, 1));
-    }
-    el.style.opacity = op.toFixed(3);
-    el.style.transform = `translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${el.dataset.rot}deg)`;
-    state += `${cue.n}:${op.toFixed(2)},`;
-  }
-  return state;
-}
-
 // ================================================================= pose the 3D world
 const _v = new THREE.Vector3();
 function update(t, fr) {
@@ -678,11 +651,10 @@ let ready = false;
 function renderAt(time) {
   if (!ready) return "";
   const clamped = Math.max(0, time);
-  const capKey = updateCaptions(clamped);
   const { frame } = frameAt(clamped); // 12fps tactile grain/boil/micro-jitter clock
   update(clamped, frame);             // continuous 30fps smooth camera & animation!
   post.render(scene, camera);
-  return `${clamped.toFixed(4)}|${capKey}`;
+  return clamped.toFixed(4);
 }
 
 window.__seek = renderAt;
